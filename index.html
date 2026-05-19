@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Quiz Platform</h1>
+      <p>Upload content and take a timed multiple-choice quiz.</p>
+    </header>
+
+    <section class="panel" id="setupPanel">
+      <h2>Create Quiz</h2>
+      <div class="grid">
+        <label class="field">
+          <span>Upload content file (.txt, .json, .xlsx, .xls, .csv)</span>
+          <input type="file" id="contentFile" accept=".txt,.json,.xlsx,.xls,.csv,application/json,text/plain,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv">
+        </label>
+
+        <label class="field">
+          <span>Or paste content</span>
+          <textarea id="contentInput" rows="10" placeholder="Paste notes, paragraphs, or structured quiz text here..."></textarea>
+        </label>
+
+        <div class="row">
+          <label class="field small">
+            <span>Number of questions</span>
+            <input type="number" id="questionCount" min="1" max="30" value="5">
+          </label>
+
+          <label class="field small">
+            <span>Time per question (sec)</span>
+            <input type="number" id="timePerQuestion" min="5" max="180" value="20">
+          </label>
+        </div>
+      </div>
+
+      <details class="help">
+        <summary>Optional structured format (more accurate)</summary>
+        <pre>Q: What is the capital of France?
+A) Berlin
+B) Madrid
+C) Paris
+D) Rome
+Answer: C</pre>
+        <pre>Text input Q/A format:
+Q: What is HTML?
+Answer: HyperText Markup Language</pre>
+        <pre>JSON format:
+{
+  "questions": [
+    {
+      "question": "What is 2 + 2?",
+      "options": ["3", "4", "5", "6"],
+      "correctIndex": 1
+    }
+  ]
+}</pre>
+        <pre>Excel columns (header row):
+question,option1,option2,option3,option4,answer
+What is 2 + 2?,3,4,5,6,4</pre>
+      </details>
+
+      <button id="startBtn" class="primary">Start Quiz</button>
+      <p class="message" id="setupMessage"></p>
+    </section>
+
+    <section class="panel hidden" id="quizPanel">
+      <div class="quiz-top">
+        <div id="progress"></div>
+        <div class="timer" id="timer">00:00</div>
+      </div>
+
+      <h2 id="questionText"></h2>
+      <div id="options" class="options"></div>
+
+      <div class="actions">
+        <button id="nextBtn" disabled>Next</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="resultPanel">
+      <h2>Quiz Completed</h2>
+      <p id="scoreText"></p>
+      <button id="restartBtn">Create Another Quiz</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
